@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Search Saskatchewan job postings, save interesting roles and keep track of your applications with PrairieJobs.">
+  <title>PrairieJobs · Saskatchewan job search</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preload" as="font" href="/dm-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap top">
+    <a href="/" class="brand"><img width="41" height="41" src="/logo.svg" alt="">PrairieJobs</a>
+    <nav aria-label="Main">
+      <button data-tab="jobs" aria-current="page"><i data-icon="briefcase"></i>Find jobs</button>
+      <button data-tab="alerts"><i data-icon="bell"></i>Alerts<span class="badge" id="alertCount" hidden></span></button>
+      <button data-tab="saved"><i data-icon="bookmark"></i>Saved<span class="badge" id="savedCount" hidden></span></button>
+      <button data-tab="applications"><i data-icon="tracker"></i>Applications<span class="badge" id="dueCount" hidden></span></button>
+    </nav>
+    <button id="install" class="outline"><i data-icon="download"></i>Install app</button>
+  </div></header>
+  <main>
+    <section id="discover">
+      <div class="hero">
+        <div class="wrap intro">
+          <h1>Find your next job</h1>
+          <p>Explore <span id="openings">job</span> openings across Saskatchewan</p>
+        </div>
+      </div>
+      <div class="wrap tools">
+        <form role="search" id="search">
+          <label class="keyword">
+            <i data-icon="search"></i>
+            <input id="query" aria-label="Search by job title, keyword, employer or NOC" autocomplete="off" enterkeyhint="search" placeholder="Job title, keyword or employer">
+            <button type="button" id="clearQuery" class="icon" aria-label="Clear search" hidden><i data-icon="x"></i></button>
+          </label>
+          <button class="location" id="location" type="button"><i data-icon="pin"></i><span>All Saskatchewan</span><i data-icon="down"></i></button>
+          <button type="submit" class="primary submit" aria-label="Search jobs"><span>Search jobs</span><i data-icon="arrow"></i></button>
+        </form>
+        <button class="outline mobile" id="openFilters"><i data-icon="filters"></i>Filters<span id="filterCount" class="badge" hidden></span></button>
+      </div>
+    </section>
+    <div class="wrap">
+      <div id="notice" role="status" hidden></div>
+      <div class="layout" id="layout">
+        <aside id="rail">
+          <section id="filters">
+            <div class="filterHead"><h2><i data-icon="filters"></i>Filters</h2>
+            <button id="reset" class="textBtn">Reset all</button>
+            <button class="icon mobile" data-close aria-label="Close filters"><i data-icon="x"></i></button></div>
+            <div id="filterBody">
+              <fieldset><legend>Date posted</legend><div id="dates"></div></fieldset>
+              <fieldset><legend>Job category</legend><div id="categories"></div></fieldset>
+              <fieldset><legend>Openings</legend><label><input type="checkbox" id="multiple">Multiple positions</label></fieldset>
+            </div>
+            <div class="mobile filterFooter"><button class="primary" id="applyFilters" data-close>Show jobs</button></div>
+          </section>
+        </aside>
+        <section class="results" aria-labelledby="sectionTitle">
+          <div id="feedBar">
+            <div class="segments" role="group" aria-label="Choose jobs">
+              <button id="allJobs" aria-pressed="true">All jobs</button>
+              <button id="forYou" aria-pressed="false"><i data-icon="sparkle"></i>For you</button>
+            </div>
+            <button class="textBtn" id="newAlert"><i data-icon="bell"></i><span>Create alert</span></button>
+          </div>
+          <div class="resultsHead">
+            <h2><span id="sectionTitle">Job listings</span><span id="count" class="badge" aria-live="polite"></span><span id="refreshing" role="status" aria-label="Checking SaskJobs for new listings" title="Checking SaskJobs for new listings" hidden></span></h2>
+            <div id="sortBox">
+              <span>Sort by</span>
+              <label class="sort"><i data-icon="sort"></i><span id="sortText">Newest first</span><i data-icon="down"></i>
+                <select id="sort" aria-label="Sort jobs by">
+                  <option value="relevant" hidden>Best match</option>
+                  <option value="recent" selected>Newest first</option>
+                  <option value="positions">Most openings</option>
+                  <option value="title">Job title A–Z</option>
+                  <option value="employer">Employer A–Z</option>
+                </select>
+              </label>
+            </div>
+            <button id="addAlert" class="outline" hidden><i data-icon="plus"></i>New alert</button>
+            <button id="dueOnly" class="outline" aria-pressed="false" hidden>Due now</button>
+          </div>
+          <div id="context" hidden></div>
+          <div id="tags"></div>
+          <section id="alertList" aria-label="Saved searches" hidden></section>
+          <div id="jobs"><p class="loading">Loading jobs…</p></div>
+          <button class="outline" id="more" hidden>Show more jobs<i data-icon="down"></i></button>
+        </section>
+      </div>
+      <footer>
+        <span>Listings from <a href="https://www.saskjobs.ca/index.jsp" target="_blank" rel="noopener">SaskJobs.ca</a> · Independent app</span>
+        <span id="updated"></span>
+      </footer>
+    </div>
+  </main>
+  <dialog id="filterDialog" aria-label="Filters"></dialog>
+  <dialog id="places" aria-label="Select location">
+    <div class="dialogHead"><h2>Location</h2><button class="icon" aria-label="Close" data-close><i data-icon="x"></i></button></div>
+    <label class="placeQuery"><i data-icon="search"></i><input autocomplete="off" id="placeQuery" autofocus placeholder="Search city or town" aria-label="Search city or town"></label>
+    <div id="towns"></div>
+  </dialog>
+  <dialog id="details" aria-label="Job details"></dialog>
+  <dialog id="alertDialog" aria-labelledby="alertTitle">
+    <div class="dialogHead"><h2 id="alertTitle">Create job alert</h2><button class="icon" aria-label="Close" data-close><i data-icon="x"></i></button></div>
+    <form class="editor" id="alertForm">
+      <p>See new matches in Alerts each time you open PrairieJobs on this device.</p>
+      <label>Job title, keyword or employer<input maxlength="150" id="alertQuery" autocomplete="off" placeholder="e.g. Child care worker"></label>
+      <label>Location<span class="pick"><select id="alertCity"></select><i data-icon="down"></i></span></label>
+      <div id="alertFilters" hidden></div>
+      <div id="alertPreview" role="status"></div>
+      <button class="primary" type="submit"><i data-icon="bell"></i>Create alert</button>
+    </form>
+  </dialog>
+  <dialog id="noteDialog" aria-labelledby="noteTitle">
+    <div class="dialogHead"><h2 id="noteTitle">Notes &amp; follow-up</h2><button class="icon" aria-label="Close" data-close><i data-icon="x"></i></button></div>
+    <form class="editor" id="noteForm">
+      <h3 id="noteJob"></h3>
+      <label>Private notes<textarea id="note" maxlength="3000" rows="5" placeholder="Add interview details, a contact or your next step"></textarea></label>
+      <label>Follow-up date<input type="date" id="followUp"></label>
+      <button type="button" id="clearDate" class="textBtn">Clear date</button>
+      <p>On the date you choose, a badge appears on Applications. Notes stay in this browser.</p>
+      <button class="primary" type="submit">Save changes</button>
+    </form>
+  </dialog>
+  <dialog id="installHelp" aria-label="Install PrairieJobs">
+    <div class="dialogHead"><h2>Install PrairieJobs</h2><button class="icon" aria-label="Close" data-close><i data-icon="x"></i></button></div>
+    <div class="help">
+      <p>Open this page in your phone’s browser to add PrairieJobs to your home screen.</p>
+      <h3>iPhone or iPad</h3>
+      <p>In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>. If you see <b>Open as Web App</b>, turn it on. Tap <b>Add</b>.</p>
+      <h3>Android</h3>
+      <p>In Chrome, open the <b>⋮</b> menu. Tap <b>Add to Home screen</b> or <b>Install app</b> and confirm.</p>
+      <p class="small">No account needed. Saved jobs, alerts, notes and application statuses stay in this browser on this device.</p>
+    </div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

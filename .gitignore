@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/
+.openai/
+.sites-runtime/
+.env*
+.dev.vars*
+*.tar
+*.zip
+.wrangler/
+worker/index.js
+.DS_Store

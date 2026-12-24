@@ -1,0 +1,13 @@
+{
+  "name": "PrairieJobs – Saskatchewan job search",
+  "short_name": "PrairieJobs",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#ffffff",
+  "background_color": "#f6f8f7",
+  "icons": [
+    {"src": "/icon-192.png", "type": "image/png", "sizes": "192x192"},
+    {"src": "/icon-512.png", "type": "image/png", "sizes": "512x512"}
+  ]
+}
